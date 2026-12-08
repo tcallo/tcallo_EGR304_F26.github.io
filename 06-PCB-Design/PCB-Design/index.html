@@ -780,7 +780,7 @@
 <h1 id="pcb-design">PCB Design</h1>
 <p><strong>Team 102 – Project Aurora</strong> · Taylor Callo · Member C: Reminder &amp; Alerts (Hub)</p>
 <h2 id="overview">Overview</h2>
-<p>This is the final printed circuit board for my Reminder &amp; Alerts hub board, designed in KiCad from my <a href="../../04-Schematic/Schematic/">final schematic</a>. The board is 2 layers (top and bottom copper), 100 mm x 100 mm, with a ground pour on both sides. The board was fabricated with solder mask and silkscreen, then hand-soldered. Every part is through-hole except the AO3400A MOSFET (SOT-23). Custom footprints are in my <code>TC_Footprints</code> library, and my initials are on the top copper layer. The design passes KiCad's Design Rules Check with 0 errors.</p>
+<p>This is the printed circuit board for my Reminder &amp; Alerts hub board, designed in KiCad from my <a href="../../04-Schematic/Schematic/">final schematic</a>. The board is 2 layers (top and bottom copper), 100 mm x 100 mm, with a ground pour on both sides. The board was fabricated with solder mask and silkscreen, then hand-soldered. Every part is through-hole except the AO3400A MOSFET (SOT-23). Custom footprints are in my <code>TC_Footprints</code> library, and my initials are on the top copper layer. The design passes KiCad's Design Rules Check with 0 errors.</p>
 <h2 id="final-pcb-design-kicad">Final PCB Design (KiCad)</h2>
 <p><a href="../TC_Hub_PCB_Top.png"><img alt="PCB top layer" src="../TC_Hub_PCB_Top.png"></a></p>
 <p><strong>Figure 1:</strong> Front (top copper) of the final PCB design in KiCad. Click the image to enlarge it.</p>
@@ -805,7 +805,7 @@
 <tbody>
 <tr>
 <td>The Curiosity Nano footprint on the fabricated board has its two pin rows about 17.8 mm apart, but the real Nano's rows are 15.24 mm (0.6 in) apart, so the Nano can't plug straight into U2</td>
-<td>The Nano is connected beside the board for testing (see Figure 4). I corrected the footprint to 15.24 mm in the final KiCad files below, and it is the first change on my <a href="../../07-Hardware-V2/Hardware-V2/">Hardware V2.0</a> page</td>
+<td>The Nano is connected beside the board for testing (see Figure 4). Fixing the footprint to 15.24 mm is the first change on my <a href="../../07-Hardware-V2/Hardware-V2/">Hardware V2.0</a> page</td>
 </tr>
 <tr>
 <td>Everything else (power input, LM386 amplifier, alert LED, buttons, status LEDs, ribbon connectors) fit and soldered as designed</td>
@@ -820,7 +820,7 @@
 <h2 id="resources">Resources</h2>
 <ul>
 <li>PCB layout (top and bottom) as a PDF: <a href="../TC_Hub_PCB_Layout.pdf">TC_Hub_PCB_Layout.pdf</a></li>
-<li>Final KiCad project with the corrected Nano footprint, including custom symbol and footprint libraries: <a href="../TC_Hub_KiCad_Project.zip">TC_Hub_KiCad_Project.zip</a></li>
+<li>KiCad project for the board as built, including custom symbol and footprint libraries: <a href="../TC_Hub_KiCad_Project.zip">TC_Hub_KiCad_Project.zip</a></li>
 <li>Gerber and drill files submitted for this assignment: <a href="../TC_Hub_Gerbers.zip">TC_Hub_Gerbers.zip</a></li>
 </ul>
 
