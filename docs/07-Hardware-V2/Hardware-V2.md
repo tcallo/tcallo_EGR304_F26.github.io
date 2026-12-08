@@ -14,7 +14,7 @@ My hub board works, but building and testing it showed several things I would ch
 
 ## 1. Fix the Curiosity Nano Footprint (Microcontroller section)
 
-The most important fix is U2. On the board I built, the Nano footprint's two pin rows are about 17.8 mm apart, but the real Curiosity Nano's rows are 15.24 mm (0.6 in) apart. Because of that, the Nano can't plug straight into the board and has to be connected beside it, which means every signal to the PIC depends on a temporary connection. I have already corrected the footprint in my KiCad files. Version 2.0 would be fabricated with the fixed footprint and female headers, so the Nano plugs straight in and can still be removed. Before ordering, I would print the layout 1:1 and lay the real Nano on it to check the fit.
+The most important fix is U2. On the board I built, the Nano footprint's two pin rows are about 17.8 mm apart, but the real Curiosity Nano's rows are 15.24 mm (0.6 in) apart. Because of that, the Nano can't plug straight into the board and has to be connected beside it, which means every signal to the PIC depends on a temporary connection. Version 2.0 would change the footprint's row spacing to 15.24 mm, re-route the ground connections around it, and use female headers, so the Nano plugs straight in and can still be removed. Before ordering, I would print the layout 1:1 and lay the real Nano on it to check the fit.
 
 ## 2. Add a Display (Microcontroller / Real-Time Clock sections)
 
