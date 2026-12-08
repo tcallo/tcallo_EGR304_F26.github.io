@@ -8,7 +8,7 @@ title: Component Selection
 
 This page compares three real options for every major part on my Reminder & Alerts hub board, and explains which one I picked and why. My hub board keeps track of when each dose is due, warns the user with a speaker and a bright LED when it is time, and gets its power from a 9 V wall adapter that goes through a 5 V regulator. The assignment says not to include the microcontroller (it was picked for us), resistors, capacitors, buttons, or plain LEDs, so those are left out.
 
-All prices are for buying 1 part, in US dollars, checked on 10/14/2026. My board will be cut on the Peralta lab's PCB mill and soldered by hand, so I picked parts with pins that go through the board (through-hole) or parts that are still easy to solder by hand.
+All prices are for buying 1 part, in US dollars, checked on 10/14/2026. I designed my board to the Peralta lab's PCB rules and soldered it by hand, so I picked parts with pins that go through the board (through-hole) or parts that are still easy to solder by hand.
 
 ## Final Major Components
 
@@ -41,7 +41,7 @@ For every major part I followed the same steps:
 
 1. **Write down what the part has to do** from our team product requirements, like "loud enough to hear from another room" (UX2) or "runs from the 5 V rail".
 2. **Find three real options** on DigiKey or Mouser that are in stock.
-3. **Compare them on the things that matter for our lab:** can it be hand-soldered on a board from the Peralta mill (through-hole or wide-pitch), does it run from 3.3 V or 5 V, how much current and heat does it add to my power budget, and how much does it cost.
+3. **Compare them on the things that matter for our lab:** can it be hand-soldered on a board built to the Peralta rules (through-hole or wide-pitch), does it run from 3.3 V or 5 V, how much current and heat does it add to my power budget, and how much does it cost.
 4. **Pick the option that meets every requirement with the fewest extra parts.** If two options tied, I picked the cheaper or more common one so it is easy to replace.
 
 The tables below show the three options for each part and why I picked the one I did.
@@ -72,7 +72,7 @@ Requirement IDs are from our team's [Product Requirements](https://asu-egr304-20
 
 ## 1. Audio Amplifier — **Reminder & Alerts (Hub)**
 
-The PIC sends a beeping signal (PWM) out of pin RC2, but that signal is too weak to play through a speaker by itself. The amplifier makes the signal stronger so it can drive the 8 Ω speaker, using power from the 5 V rail.
+The PIC sends a beeping signal (a square wave) out of pin RC2, but that signal is too weak to play through a speaker by itself. The amplifier makes the signal stronger so it can drive the 8 Ω speaker, using power from the 5 V rail.
 
 | Solution | Pros | Cons |
 |---|---|---|
@@ -82,7 +82,7 @@ The PIC sends a beeping signal (PWM) out of pin RC2, but that signal is too weak
 
 **Choice:** Option 1, Texas Instruments LM386N-1/NOPB
 
-**Rationale:** I picked the LM386N-1 because it is a through-hole chip that runs right off my 5 V rail and only needs a few extra parts, which keeps my milled board simple. About 0.25 W is loud enough to hear a reminder beep inside a home, and the chip is in stock with tons of help online if I run into problems. The PAM8302A is louder and more efficient, but it is surface-mount only and I don't need that much volume for a short beep. The NJM2113D was close, but its datasheet doesn't say how it works with an 8 Ω speaker, so I couldn't be sure it would drive mine.
+**Rationale:** I picked the LM386N-1 because it is a through-hole chip that runs right off my 5 V rail and only needs a few extra parts, which keeps my board simple. About 0.25 W is loud enough to hear a reminder beep inside a home, and the chip is in stock with tons of help online if I run into problems. The PAM8302A is louder and more efficient, but it is surface-mount only and I don't need that much volume for a short beep. The NJM2113D was close, but its datasheet doesn't say how it works with an 8 Ω speaker, so I couldn't be sure it would drive mine.
 
 ---
 

@@ -40,4 +40,4 @@ My hub subsystem does not have any 3D-printed parts, so there are no CAD files f
 | [Block diagram source (draw.io + PNG)](../01-Block-Diagram/TC_Block_Diagram_Source.zip) | [Block Diagram](../01-Block-Diagram/Block-Diagram.md) |
 | [BOM spreadsheet](../03-BOM/TC_Hub_BOM.csv) | [Bill of Materials](../03-BOM/BOM.md) |
 | [Schematic PDF](../04-Schematic/TC_Hub_Schematic.pdf) · [KiCad schematic project](../04-Schematic/TC_Hub_Schematic_KiCad.zip) | [Schematic](../04-Schematic/Schematic.md) |
-| [Final KiCad project](../06-PCB-Design/TC_Hub_KiCad_Project.zip) · [Gerbers](../06-PCB-Design/TC_Hub_Gerbers.zip) · [PCB layout PDF](../06-PCB-Design/TC_Hub_PCB_Layout.pdf) | [PCB Design](../06-PCB-Design/PCB-Design.md) |
+| [KiCad project (as built)](../06-PCB-Design/TC_Hub_KiCad_Project.zip) · [Gerbers](../06-PCB-Design/TC_Hub_Gerbers.zip) · [PCB layout PDF](../06-PCB-Design/TC_Hub_PCB_Layout.pdf) | [PCB Design](../06-PCB-Design/PCB-Design.md) |
