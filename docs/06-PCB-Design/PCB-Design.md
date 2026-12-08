@@ -34,7 +34,7 @@ This is the printed circuit board for my Reminder & Alerts hub board, designed i
 
 | Finding | What I did |
 |---|---|
-| The Curiosity Nano footprint on the fabricated board has its two pin rows about 17.8 mm apart, but the real Nano's rows are 15.24 mm (0.6 in) apart, so the Nano can't plug straight into U2 | The Nano is connected beside the board for testing (see Figure 4). Fixing the footprint to 15.24 mm is the first change on my [Hardware V2.0](../07-Hardware-V2/Hardware-V2.md) page |
+| The Curiosity Nano footprint on the fabricated board has its two pin rows about 17.8 mm apart, but the real Nano's rows are 15.24 mm (0.6 in) apart, so the Nano can't plug straight into U2 | I soldered female pin headers into the PIC through-holes. I then inserted my PIC into the female header, causing the PIC pins to bend and fit into the footprint.|
 | Everything else (power input, LM386 amplifier, alert LED, buttons, status LEDs, ribbon connectors) fit and soldered as designed | No change needed |
 | The board has a lot of empty space, especially around the unpopulated clock | Listed as a size reduction in Hardware V2.0 |
 
