@@ -1,0 +1,973 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+
+<meta name="robots" content="nofollow">
+
+
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://tcallo.github.io/tcallo_EGR304_F26.github.io/07-Hardware-V2/Hardware-V2/">
+      
+      
+        <link rel="prev" href="../../06-PCB-Design/PCB-Design/">
+      
+      
+        <link rel="next" href="../../08-Resources/Resources/">
+      
+      
+      <link rel="icon" href="../../static/logo304.png">
+      <meta name="generator" content="mkdocs-1.5.3, mkdocs-material-9.5.18">
+            
+
+    
+
+    
+      
+        <title>Hardware V2.0 - Taylor's EGR 304 Data Sheet</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.66ac8b77.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+
+
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hardware-v20" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Taylor's EGR 304 Data Sheet" class="md-header__button md-logo" aria-label="Taylor's EGR 304 Data Sheet" data-md-component="logo">
+      
+  <img src="../../static/logo304.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Taylor's EGR 304 Data Sheet
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Hardware V2.0
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"></path></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/tcallo/tcallo_EGR304_F26.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../01-Block-Diagram/Block-Diagram/" class="md-tabs__link">
+        
+  
+    
+  
+  Block Diagram
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../02-Component-Selection/Component-Selection/" class="md-tabs__link">
+        
+  
+    
+  
+  Component Selection
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../03-BOM/BOM/" class="md-tabs__link">
+        
+  
+    
+  
+  Bill of Materials
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../04-Schematic/Schematic/" class="md-tabs__link">
+        
+  
+    
+  
+  Schematic
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../05-Power-Budget/Power-Budget/" class="md-tabs__link">
+        
+  
+    
+  
+  Power Budget
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../06-PCB-Design/PCB-Design/" class="md-tabs__link">
+        
+  
+    
+  
+  PCB Design
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+    
+  
+  Hardware V2.0
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../08-Resources/Resources/" class="md-tabs__link">
+        
+  
+    
+  
+  Resources
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Taylor's EGR 304 Data Sheet" class="md-nav__button md-logo" aria-label="Taylor's EGR 304 Data Sheet" data-md-component="logo">
+      
+  <img src="../../static/logo304.svg" alt="logo">
+
+    </a>
+    Taylor's EGR 304 Data Sheet
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/tcallo/tcallo_EGR304_F26.github.io" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81z"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-Block-Diagram/Block-Diagram/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Block Diagram
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-Component-Selection/Component-Selection/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Component Selection
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-BOM/BOM/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bill of Materials
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-Schematic/Schematic/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Schematic
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-Power-Budget/Power-Budget/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Power Budget
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-PCB-Design/PCB-Design/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    PCB Design
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Hardware V2.0
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Hardware V2.0
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-fix-the-curiosity-nano-footprint-microcontroller-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Fix the Curiosity Nano Footprint (Microcontroller section)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-add-a-display-microcontroller-real-time-clock-sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Add a Display (Microcontroller / Real-Time Clock sections)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-make-the-real-time-clock-part-of-the-main-design-real-time-clock-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Make the Real-Time Clock Part of the Main Design (Real-Time Clock section)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-replace-the-linear-regulator-with-a-switching-regulator-power-input-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Replace the Linear Regulator With a Switching Regulator (Power Input section)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-improve-the-speaker-amplifier-actuators-speaker-amp-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Improve the Speaker Amplifier (Actuators: Speaker Amp section)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-make-the-board-smaller-and-easier-to-assemble-whole-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Make the Board Smaller and Easier to Assemble (whole board)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-Resources/Resources/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Resources
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-fix-the-curiosity-nano-footprint-microcontroller-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Fix the Curiosity Nano Footprint (Microcontroller section)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-add-a-display-microcontroller-real-time-clock-sections" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Add a Display (Microcontroller / Real-Time Clock sections)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-make-the-real-time-clock-part-of-the-main-design-real-time-clock-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Make the Real-Time Clock Part of the Main Design (Real-Time Clock section)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-replace-the-linear-regulator-with-a-switching-regulator-power-input-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Replace the Linear Regulator With a Switching Regulator (Power Input section)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-improve-the-speaker-amplifier-actuators-speaker-amp-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Improve the Speaker Amplifier (Actuators: Speaker Amp section)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-make-the-board-smaller-and-easier-to-assemble-whole-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Make the Board Smaller and Easier to Assemble (whole board)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summary
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+    <a href="https://github.com/tcallo/tcallo_EGR304_F26.github.io/edit/main/docs/07-Hardware-V2/Hardware-V2.md" title="Edit this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4v-2m10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1 2.1 2.1Z"></path></svg>
+    </a>
+  
+  
+
+
+<h1 id="hardware-v20">Hardware V2.0</h1>
+<p><strong>Team 102 – Project Aurora</strong> · Taylor Callo · Member C: Reminder &amp; Alerts (Hub)</p>
+<p>My hub board works, but building and testing it showed several things I would change in a second version. The changes are listed from most to least important. Each one points to the part of the schematic below that it would change.</p>
+<p><a href="../TC_Hub_Schematic.png"><img alt="Version 1.0 hub schematic" src="../TC_Hub_Schematic.png"></a></p>
+<p><strong>Figure 1:</strong> Version 1.0 schematic of the hub board. The sections named below (Power Input, Actuators, Real-Time Clock, and so on) are the blue boxes in this schematic.</p>
+<h2 id="1-fix-the-curiosity-nano-footprint-microcontroller-section">1. Fix the Curiosity Nano Footprint (Microcontroller section)</h2>
+<p>The most important fix is U2. On the board I built, the Nano footprint's two pin rows are about 17.8 mm apart, but the real Curiosity Nano's rows are 15.24 mm (0.6 in) apart. Because of that, the Nano can't plug straight into the board and has to be connected beside it, which means every signal to the PIC depends on a temporary connection. I have already corrected the footprint in my KiCad files. Version 2.0 would be fabricated with the fixed footprint and female headers, so the Nano plugs straight in and can still be removed. Before ordering, I would print the layout 1:1 and lay the real Nano on it to check the fit.</p>
+<h2 id="2-add-a-display-microcontroller-real-time-clock-sections">2. Add a Display (Microcontroller / Real-Time Clock sections)</h2>
+<p>Our team requirement <strong>UX1</strong> says the device must clearly show the current time and whether medication is ready. Version 1.0 only has three status LEDs, so it can show "ready" but it can't show the time or which dose is next. In Version 2.0 I would add a small I²C OLED or character LCD. It can share the I²C bus (RC3/RC4) and pull-up resistors R17/R18 that are already on the board for the real-time clock, so it only needs a 4-pin header. This would also make setting dose times with the Set / Mode button much easier, since the user could see what they are changing.</p>
+<h2 id="3-make-the-real-time-clock-part-of-the-main-design-real-time-clock-section">3. Make the Real-Time Clock Part of the Main Design (Real-Time Clock section)</h2>
+<p>In Version 1.0 the MCP7940N is a stretch goal and is not populated, so the PIC counts time in a 10 ms software loop. If the adapter is unplugged, the time is lost and has to be set again. That fails requirement <strong>SW4</strong> (schedule kept after power off) and makes <strong>SW1</strong> (±1 minute accuracy) harder over long periods. Version 2.0 would populate U4, Y1 and the CR2032 battery and use the RTC's alarm output (RB2) to wake the PIC. I would also fix the battery holder footprint: the board uses a Keystone 103 footprint, but the part I ordered is a Keystone 1066, so the footprint should match the part being bought.</p>
+<h2 id="4-replace-the-linear-regulator-with-a-switching-regulator-power-input-section">4. Replace the Linear Regulator With a Switching Regulator (Power Input section)</h2>
+<p>My <a href="../../05-Power-Budget/Power-Budget/">power budget</a> showed that the L7805CV turns about 2.1 W into heat at full load (9 V in, 5 V out, 0.51 A), so it needs heatsink HS1 to stay under 125 °C. A drop-in switching regulator like the RECOM R-78E5.0-1.0 has the same 3-pin layout but is about 92% efficient. It would remove almost all of that heat, so the heatsink could go away, and the board would use less power while waiting between doses. The course required a linear regulator for Version 1.0, so this change only makes sense for a product version.</p>
+<h2 id="5-improve-the-speaker-amplifier-actuators-speaker-amp-section">5. Improve the Speaker Amplifier (Actuators: Speaker Amp section)</h2>
+<p>The LM386 works, but it has two weaknesses:</p>
+<ul>
+<li><strong>Tone and volume.</strong> The firmware makes the beep by toggling RC2 in a delay loop, so it is a harsh square wave, the volume is fixed, and the PIC can't do anything else while it beeps. Using the PWM peripheral (CCP + TMR2) would free up the PIC and let the duty cycle set the volume, which meets requirement <strong>C3</strong>. Adding a simple RC low-pass filter after R11, or using the PIC's built-in DAC, would make a smoother tone that is easier on older users' ears.</li>
+<li><strong>Efficiency.</strong> The LM386 is a class-AB amplifier and can draw up to 258 mA, the biggest load on my 5 V rail. A class-D amplifier such as the PAM8302A is louder (up to 2.5 W) and up to 88% efficient. It is surface-mount, but now that I have soldered the SOT-23 MOSFET, I would be comfortable with one more small surface-mount part.</li>
+</ul>
+<h2 id="6-make-the-board-smaller-and-easier-to-assemble-whole-board">6. Make the Board Smaller and Easier to Assemble (whole board)</h2>
+<p>The Version 1.0 board is 100 mm × 100 mm with a lot of empty space, which is too big for the hub's case. With the layout experience I have now, the same circuit could fit on about 80 mm × 60 mm. I would also:</p>
+<ul>
+<li>Use a <strong>keyed 2-pin connector</strong> (like a JST-XH) for the speaker instead of plain header J8, so it can't be plugged in backwards or shake loose (requirement <strong>M1</strong>).</li>
+<li>Add <strong>mounting holes in all four corners</strong> so the board can be screwed into the enclosure.</li>
+<li>Put <strong>labels on the silkscreen</strong> for every connector and test point, so testing and the M4 functional check are faster.</li>
+</ul>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Schematic section</th>
+<th>Requirement it improves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fix the Nano footprint (15.24 mm rows) and use female headers</td>
+<td>Microcontroller</td>
+<td>M1, M4</td>
+</tr>
+<tr>
+<td>Add an I²C display</td>
+<td>Microcontroller / RTC</td>
+<td>UX1, C1, C2</td>
+</tr>
+<tr>
+<td>Populate the real-time clock, fix the battery holder footprint</td>
+<td>Real-Time Clock</td>
+<td>SW1, SW4</td>
+</tr>
+<tr>
+<td>Switching regulator instead of the L7805CV</td>
+<td>Power Input</td>
+<td>M4, lower heat and power</td>
+</tr>
+<tr>
+<td>PWM tone with volume control, filtered tone or class-D amplifier</td>
+<td>Actuators: Speaker Amp</td>
+<td>UX2, C3</td>
+</tr>
+<tr>
+<td>Smaller board, keyed speaker connector, mounting holes</td>
+<td>Whole board</td>
+<td>M1, M4</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12Z"></path></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../../06-PCB-Design/PCB-Design/" class="md-footer__link md-footer__link--prev" aria-label="Previous: PCB Design">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                PCB Design
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../08-Resources/Resources/" class="md-footer__link md-footer__link--next" aria-label="Next: Resources">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Resources
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4Z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 Taylor Callo · Team 102
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "toc.follow", "navigation.top", "navigation.path", "navigation.indexes", "navigation.prune", "content.action.edit", "navigation.footer"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.3220b9d7.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

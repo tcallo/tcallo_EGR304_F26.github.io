@@ -1,63 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://embedded-systems-design.github.io/EGR304DataSheetTemplate/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/</loc>
+         <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://embedded-systems-design.github.io/EGR304DataSheetTemplate/01-Block-Diagram/Block-Diagram/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/01-Block-Diagram/Block-Diagram/</loc>
+         <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://embedded-systems-design.github.io/EGR304DataSheetTemplate/02-Component-Selection/Component-Selection/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/02-Component-Selection/Component-Selection/</loc>
+         <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://embedded-systems-design.github.io/EGR304DataSheetTemplate/03-BOM/BOM/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/03-BOM/BOM/</loc>
+         <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://embedded-systems-design.github.io/EGR304DataSheetTemplate/04-Schematic/Schematic/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/04-Schematic/Schematic/</loc>
+         <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://embedded-systems-design.github.io/EGR304DataSheetTemplate/05-Power-Budget/Power-Budget/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/05-Power-Budget/Power-Budget/</loc>
+         <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://embedded-systems-design.github.io/EGR304DataSheetTemplate/06-PCB-Design/PCB-Design/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/06-PCB-Design/PCB-Design/</loc>
+         <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://embedded-systems-design.github.io/EGR304DataSheetTemplate/Appendix/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/07-Hardware-V2/Hardware-V2/</loc>
+         <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://embedded-systems-design.github.io/EGR304DataSheetTemplate/Appendix/another-subfile/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/08-Resources/Resources/</loc>
+         <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://embedded-systems-design.github.io/EGR304DataSheetTemplate/Appendix/basic-markdown-examples/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/Appendix/</loc>
+         <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://embedded-systems-design.github.io/EGR304DataSheetTemplate/Appendix/charts/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/Appendix/another-subfile/</loc>
+         <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>
     </url>
     <url>
-         <loc>https://embedded-systems-design.github.io/EGR304DataSheetTemplate/Appendix/esp-32-table/</loc>
-         <lastmod>2026-11-11</lastmod>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/Appendix/basic-markdown-examples/</loc>
+         <lastmod>2026-12-08</lastmod>
+         <changefreq>daily</changefreq>
+    </url>
+    <url>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/Appendix/charts/</loc>
+         <lastmod>2026-12-08</lastmod>
+         <changefreq>daily</changefreq>
+    </url>
+    <url>
+         <loc>https://tcallo.github.io/tcallo_EGR304_F26.github.io/Appendix/esp-32-table/</loc>
+         <lastmod>2026-12-08</lastmod>
          <changefreq>daily</changefreq>
     </url>
 </urlset>
