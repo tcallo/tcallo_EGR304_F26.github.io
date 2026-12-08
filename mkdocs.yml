@@ -1,6 +1,6 @@
 site_name:  Taylor's EGR 304 Data Sheet
-site_url: https://embedded-systems-design.github.io/EGR304DataSheetTemplate
-repo_url: https://github.com/embedded-systems-design/EGR304DataSheetTemplate
+site_url: https://tcallo.github.io/tcallo_EGR304_F26.github.io/
+repo_url: https://github.com/tcallo/tcallo_EGR304_F26.github.io
 edit_uri: edit/main/docs/
 theme:
   name: material
@@ -59,11 +59,18 @@ extra_javascript:
 not_in_nav: |
   static
   
-copyright: "Copyright &copy; 2025 team-name-here"
+copyright: "Copyright &copy; 2026 Taylor Callo · Team 102"
 
 extra:
   generator: false
-  social:
-    - icon: fontawesome/regular/file-code
-      link: /2025_fall
-      name: 2023 Site    
+
+nav:
+  - Home: index.md
+  - Block Diagram: 01-Block-Diagram/Block-Diagram.md
+  - Component Selection: 02-Component-Selection/Component-Selection.md
+  - Bill of Materials: 03-BOM/BOM.md
+  - Schematic: 04-Schematic/Schematic.md
+  - Power Budget: 05-Power-Budget/Power-Budget.md
+  - PCB Design: 06-PCB-Design/PCB-Design.md
+  - Hardware V2.0: 07-Hardware-V2/Hardware-V2.md
+  - Resources: 08-Resources/Resources.md

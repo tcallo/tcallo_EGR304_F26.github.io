@@ -21,7 +21,7 @@
 </div>
 ## Introduction
 
-This is my individual datasheet site for Project Aurora, a smart medication holder built by Team 102. It documents my subsystem from the block diagram through parts selection, schematic, and power budget.
+This is my individual datasheet site for Project Aurora, a smart medication holder built by Team 102. It documents my subsystem from the block diagram through parts selection, schematic, power budget, PCB, and the finished hardware.
 
 ### Project Summary
 
@@ -34,12 +34,18 @@ I am designing the **Reminder & Alerts hub board (Member C)**. My main subsystem
 **Datasheet sections:**
 
 - [Block Diagram](01-Block-Diagram/Block-Diagram.md): how my board is laid out, its power supplies, parts, and microcontroller pin use
+    - [How Each Block Meets the Product Requirements](01-Block-Diagram/Block-Diagram.md#how-each-block-meets-the-product-requirements)
 - [Component Selection](02-Component-Selection/Component-Selection.md): three options compared for each major part, and my choices
+    - [Final Major Components](02-Component-Selection/Component-Selection.md#final-major-components)
     - [Decision-Making Process](02-Component-Selection/Component-Selection.md#decision-making-process)
     - [How My Parts Meet the Product Requirements](02-Component-Selection/Component-Selection.md#how-my-parts-meet-the-product-requirements)
     - [MCC Configuration](02-Component-Selection/Component-Selection.md#mcc-configuration-pic18f57q43-pins-and-peripherals)
-- [Schematic](04-Schematic/Schematic.md): the full hub schematic with PDF and KiCad downloads
+- [Bill of Materials](03-BOM/BOM.md): the final parts list with prices
+- [Schematic](04-Schematic/Schematic.md): the final hub schematic with PDF and KiCad downloads
     - [How the Schematic Works](04-Schematic/Schematic.md#how-the-schematic-works)
     - [How It Meets User Needs and Product Requirements](04-Schematic/Schematic.md#how-it-meets-user-needs-and-product-requirements)
 - [Power Budget](05-Power-Budget/Power-Budget.md): current needed on each power rail, and regulator and adapter checks
     - [What the Power Budget Told Me](05-Power-Budget/Power-Budget.md#what-the-power-budget-told-me)
+- [PCB Design](06-PCB-Design/PCB-Design.md): the final board layout and photos of the built board
+- [Hardware V2.0](07-Hardware-V2/Hardware-V2.md): what I would improve in a second version and why
+- [Resources](08-Resources/Resources.md): my MPLAB X code project and every design file in one place

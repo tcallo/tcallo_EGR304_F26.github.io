@@ -2,7 +2,7 @@
 
 **Team 102 – Project Aurora** · Taylor Callo · Member C: Reminder & Alerts (Hub)
 
-This is the full bill of materials (BOM) for my hub board. It was exported from my KiCad schematic (Tools → Generate BOM, grouped by value) and then filled in with the manufacturer, part number and price for each part. Parts are through-hole wherever possible so the board can be milled at Peralta and hand-soldered. My main subsystem is the **LM386 audio amplifier and speaker** (items 1–2). The real-time clock (items 3–6) is a stretch goal.
+This is the **final** bill of materials (BOM) for my hub board, updated to match the board that was built. It was exported from my KiCad schematic (Tools → Generate BOM, grouped by value) and then filled in with the manufacturer, part number and price for each part. Parts are through-hole wherever possible so the board can be milled at Peralta and hand-soldered. My main subsystem is the **LM386 audio amplifier and speaker** (items 1–2). The real-time clock (items 3–6, 23 and 31, plus C13 and R19) is a stretch goal: those parts have footprints on the PCB but are not populated in the final build.
 
 Prices are approximate DigiKey prices in US dollars for buying the quantity shown (1-piece pricing). Part-number links open a DigiKey search for that part.
 

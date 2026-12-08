@@ -6,14 +6,59 @@ title: Component Selection
 
 **Team 102 – Project Aurora** · Taylor Callo · Member C: Reminder & Alerts (Hub)
 
-This page compares three real options for every major part on my Reminder & Alerts hub board, and explains which one I picked and why. My hub board keeps track of when each dose is due using a clock chip, warns the user with a speaker and a bright LED when it is time, and gets its power from a 9 V wall adapter that goes through a 5 V regulator. The assignment says not to include the microcontroller (it was picked for us), resistors, capacitors, buttons, or plain LEDs, so those are left out.
+This page compares three real options for every major part on my Reminder & Alerts hub board, and explains which one I picked and why. My hub board keeps track of when each dose is due, warns the user with a speaker and a bright LED when it is time, and gets its power from a 9 V wall adapter that goes through a 5 V regulator. The assignment says not to include the microcontroller (it was picked for us), resistors, capacitors, buttons, or plain LEDs, so those are left out.
 
 All prices are for buying 1 part, in US dollars, checked on 10/14/2026. My board will be cut on the Peralta lab's PCB mill and soldered by hand, so I picked parts with pins that go through the board (through-hole) or parts that are still easy to solder by hand.
 
-## Summary
+## Final Major Components
 
-| Part | Subsystem | Choice | Cost |
-|---|---|---|---|
+These are the major parts in my final design. Passives, buttons and plain LEDs are left out, as the assignment asks.
+
+| Part | Subsystem | Manufacturer | Part number | Cost | Status |
+|---|---|---|---|:-:|---|
+| Audio amplifier | **Reminder & Alerts (Hub), main subsystem** | Texas Instruments | LM386N-1/NOPB | $1.18 | Final |
+| Speaker, 8 Ω | **Reminder & Alerts (Hub), main subsystem** | Same Sky | CMS-40558N-L152 | $5.88 | Final |
+| Alert LED switch (N-MOSFET) | **Reminder & Alerts (Hub)** | Alpha & Omega | AO3400A | $0.52 | Final |
+| High-brightness alert LED | **Reminder & Alerts (Hub)** | Kingbright | WP7113SEC/J3 | $0.76 | Final |
+| 5 V regulator + heatsink | **Power (Hub board)** | STMicroelectronics / Boyd | L7805CV + 577202B00000G | $1.20 | Final |
+| Wall adapter, 9 V 2 A | **Power (Hub board)** | Triad Magnetics | WSU090-2000 | $12.43 | Final |
+| Real-time clock | **Reminder & Alerts (Hub)** | Microchip | MCP7940N-I/P | $0.92 | Stretch goal (footprint on PCB, not populated) |
+| RTC backup battery + holder | **Reminder & Alerts (Hub)** | Panasonic / Keystone | CR2032 + 1066 | $1.48 | Stretch goal |
+| Microcontroller board | Required by the course | Microchip | PIC18F57Q43 Curiosity Nano (DM164150) | — | Final |
+
+## Updates Since the Initial Submission
+
+| Update | Reason |
+|---|---|
+| The LM386 amplifier and speaker are now my main (graded) subsystem, and the real-time clock is a stretch goal | Narrowing my scope lets me fully design, build and test the amplifier circuit. The clock is kept on the PCB so it can be added later without a new board |
+| Added a clip-on TO-220 heatsink to the L7805CV | My power budget showed the regulator would reach about 130 °C without one (see [Power Budget](../05-Power-Budget/Power-Budget.md)) |
+| Added a 1 A fuse in Keystone 3517 clips and 1N5819 Schottky diodes | Protects the board from shorts and from a wall adapter with the wrong polarity |
+| Picked final parts for the buttons (TE 1825910-6) and status LEDs (Kingbright WP7113 series) | These were "TBD" in my first block diagram |
+
+## Decision-Making Process
+
+For every major part I followed the same steps:
+
+1. **Write down what the part has to do** from our team product requirements, like "loud enough to hear from another room" (UX2) or "runs from the 5 V rail".
+2. **Find three real options** on DigiKey or Mouser that are in stock.
+3. **Compare them on the things that matter for our lab:** can it be hand-soldered on a board from the Peralta mill (through-hole or wide-pitch), does it run from 3.3 V or 5 V, how much current and heat does it add to my power budget, and how much does it cost.
+4. **Pick the option that meets every requirement with the fewest extra parts.** If two options tied, I picked the cheaper or more common one so it is easy to replace.
+
+The tables below show the three options for each part and why I picked the one I did.
+
+## How My Parts Meet the Product Requirements
+
+Requirement IDs are from our team's [Product Requirements](https://asu-egr304-2026-f-102.github.io/04-Product-Requirements/) page.
+
+| Part | Requirement | How it meets it |
+|---|---|---|
+| LM386N-1 + CMS-40558N-L152 speaker | **UX2** sound reminder | About 0.25 W into 8 Ω is loud enough to hear from the next room. The firmware plays a 1 kHz reminder beep and 2 kHz confirm and warning chirps |
+| WP7113SEC/J3 + AO3400A | **UX2** light reminder | 15,000 mcd red LED can be seen across a room. The MOSFET lets a 3.3 V pin switch it from the 5 V rail |
+| L7805CV + heatsink, WSU090-2000 adapter | **M4** power system check | 1.5 A regulator and 2 A adapter cover my 0.51 A worst case with room to spare, and the heatsink keeps the regulator under its 125 °C limit |
+| Fuse + 1N5819 diodes | **SF5**, **M4** | The board can't be damaged by a short or a backwards adapter |
+| MCP7940N + CR2032 (stretch goal) | **SW1**, **SW4** | Would keep the time running for years on a coin cell when the adapter is unplugged |
+
+---|---|---|---|
 | Audio amplifier | **Reminder & Alerts (Hub)** | TI LM386N-1/NOPB | $1.18 |
 | Speaker | **Reminder & Alerts (Hub)** | Same Sky CMS-40558N-L152 | $5.88 |
 | Real-time clock | **Reminder & Alerts (Hub)** | Microchip MCP7940N-I/P | $0.92 |
@@ -153,6 +198,20 @@ Plugs into the wall and gives 9 V DC to the board through the PJ-102AH barrel ja
 
 ---
 
+## MCC Configuration (PIC18F57Q43 Pins and Peripherals)
+
+My firmware ([TC_Hub_Firmware.zip](../08-Resources/TC_Hub_Firmware.zip)) uses MPLAB Code Configurator (MCC) for the system clock and the default pin setup. The rest of the peripherals are set up in `main.c`, so every register setting is visible in one file.
+
+| Peripheral | Where it is set up | Setting | Pins | Used for |
+|---|---|---|---|---|
+| Clock Control | MCC | HFINTOSC, 64 MHz, divider 1 | — | System clock (`_XTAL_FREQ` for the delay functions) |
+| Pin Manager | MCC defaults, then `pins_init()` | Digital outputs for LEDs, speaker and alert gate; digital inputs for buttons and ribbon signals; analog on RA0/RA1. No weak pull-ups (the board has 10 kΩ pull-ups) | See the pin table below | All local and ribbon I/O |
+| ADC | `adc_init()` | 12-bit, VDD/VSS reference, FRC clock, right-justified, 20-cycle acquisition | RA0 (ANA0), RA1 (ANA1) | WEIGHT_LEVEL and TEMP_LEVEL from the sensor boards |
+| Speaker tone | `beep_1k()` / `beep_2k()` | Software square wave, 1 kHz and 2 kHz, made with `__delay_us()` | RC2 | Tone into the LM386 amplifier |
+| Timing | Main loop | 10 ms loop with `__delay_ms()`, counts seconds for the dose state machine | — | Reminder, taken and fault timing (no RTC) |
+| I²C1 (stretch goal) | Not used yet | — | RC3, RC4, RB2 | MCP7940N real-time clock, when populated |
+| UART | Not used yet | — | RC6, RC7 | J5 / J6 headers reserved for debugging |
+
 ## Microcontroller Pin Table — **Reminder & Alerts (Hub)**
 
 These are the PIC18F57Q43 Curiosity Nano pins I use on my hub board. They match my [Block Diagram](../01-Block-Diagram/Block-Diagram.md).
@@ -160,14 +219,14 @@ These are the PIC18F57Q43 Curiosity Nano pins I use on my hub board. They match 
 | PIC pin | Type | Direction | Connects to | Signal |
 |---|---|---|---|---|
 | RB0 | Digital input | In | Take Dose button | Digital (3.3 V, 1 pin) |
-| RB1 | Digital input | In | Set / Mode button | Digital (3.3 V, 1 pin) |
-| RB2 | Digital input (interrupt) | In | MCP7940N alarm | Digital (3.3 V, 1 pin) |
-| RC3 | I²C clock | Out | MCP7940N | Digital - Serial (I²C, 2 pins) |
-| RC4 | I²C data | In/Out | MCP7940N | Digital - Serial (I²C, 2 pins) |
+| RB1 | Digital input | In | Set / Mode button (sends TARE_REQ in the current firmware) | Digital (3.3 V, 1 pin) |
+| RB2 | Digital input (interrupt) | In | MCP7940N alarm (stretch goal) | Digital (3.3 V, 1 pin) |
+| RC3 | I²C clock | Out | MCP7940N (stretch goal) | Digital - Serial (I²C, 2 pins) |
+| RC4 | I²C data | In/Out | MCP7940N (stretch goal) | Digital - Serial (I²C, 2 pins) |
 | RA3–RA5 | Digital outputs | Out | Ready / Taken / Error LEDs | Digital (3.3 V, 3 pins) |
 | RC5 | Digital output | Out | AO3400A → alert LED | Digital (3.3 V, 1 pin) |
-| RC2 | PWM | Out | LM386N-1 → speaker | Analog (0–3.3 V PWM, 1 pin) |
-| RD0 | Digital output | Out | J1-1 → Weight board (DOSE_READY) | Digital (3.3 V, 1 pin) |
+| RC2 | Digital output (tone) | Out | LM386N-1 → speaker | Digital square wave (0–3.3 V, 1 pin) |
+| RD0 | Digital input | In | J1-1 ← Weight board (DOSE_READY, driven by the Weight board) | Digital (3.3 V, 1 pin) |
 | RD1 | Digital input | In | J1-2 ← Weight board (DOSE_REMOVED) | Digital (3.3 V, 1 pin) |
 | RD2 | Digital input | In | J1-3 ← Weight board (WEIGHT_FAULT) | Digital (3.3 V, 1 pin) |
 | RD3 | Digital output | Out | J1-4 → Weight board (TARE_REQ) | Digital (3.3 V, 1 pin) |
@@ -181,7 +240,12 @@ These are the PIC18F57Q43 Curiosity Nano pins I use on my hub board. They match 
 | RE2 | Digital input | In | J3-3 ← Environment board (LIGHT_ALERT) | Digital (3.3 V, 1 pin) |
 | RF2 | Digital input | In | J3-5 ← Environment board (HEARTBEAT_D) | Digital (3.3 V, 1 pin) |
 | RA1 | ADC | In | J3-6 ← Environment board (TEMP_LEVEL) | Analog (0–3.3 V, 1 pin) |
+| RC6 | UART TX (reserved) | Out | J6 UART OUT | Digital - Serial (UART, 1 pin) |
+| RC7 | UART RX (reserved) | In | J5 UART IN | Digital - Serial (UART, 1 pin) |
+| RF0 | Digital input | In | Debug button SW3 | Digital (3.3 V, 1 pin) |
+| RF3 | Digital output | Out | Debug LED D6 | Digital (3.3 V, 1 pin) |
+| RA2, RA6, RA7, RB3 | Spare | — | J7 expansion header | Digital (3.3 V, 4 pins) |
 | VBUS | Power in | In | L7805CV 5 V output | Power |
 | GND | Ground | — | Board ground, J1–J3 pin 8 | Ground |
 
-Not used (the Nano already uses these for its own button, LED, programming, and debugging): RB4, RB6, RB7, RE3, RF0, RF1, RF3.
+Not used: RB4, RB5, RB6, RB7, RC0, RC1, RE3, RF1, RF4–RF7.

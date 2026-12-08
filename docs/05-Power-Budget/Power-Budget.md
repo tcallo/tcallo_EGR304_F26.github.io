@@ -30,7 +30,7 @@ This page checks that my wall adapter and voltage regulators can power everythin
 | +3.3V Power Rail | Component Name | Part Number | Supply Voltage Range | Qty. | Absolute Maximum Current (mA) | Total Current (mA) | Unit |
 |---|---|---|---|:-:|:-:|:-:|:-:|
 | | Microcontroller + debugger | PIC18F57Q43 Curiosity Nano | 1.8 V – 5.5 V | 1 | 100 | 100 | mA |
-| | Real-Time Clock | MCP7940N-I/P | 1.8 V – 5.5 V | 1 | 0.4 | 0.4 | mA |
+| | Real-Time Clock (stretch goal) | MCP7940N-I/P | 1.8 V – 5.5 V | 1 | 0.4 | 0.4 | mA |
 | | Status LEDs | Standard indicator LEDs | 3.3 V rail | 3 | 10 | 30 | mA |
 | | | | | | **Subtotal** | **130.4** | **mA** |
 | | | | | | **Safety Margin** | **25%** | |
@@ -74,7 +74,7 @@ A linear regulator gets rid of the extra 4 V (9 V in, 5 V out) by turning it int
 
 ## Calculated Battery Life
 
-My hub board runs from the wall adapter, so it doesn't have a main battery. The only battery is the small coin cell that keeps the clock running when the adapter is unplugged.
+My hub board runs from the wall adapter, so it doesn't have a main battery. The only battery is the small coin cell that keeps the clock running when the adapter is unplugged. The clock is a stretch goal, so this only applies if it is populated.
 
 | Calculated Battery Life | Component Name | Part Number | Supply Voltage Range | | Capacity (mAh) | Required By RTC (mA) | Unit |
 |---|---|---|---|---|:-:|:-:|:-:|
@@ -82,6 +82,18 @@ My hub board runs from the wall adapter, so it doesn't have a main battery. The 
 | | | | | | **Battery Life** | **187,500** | **hours** |
 
 187,500 hours is about 21 years. That is longer than the battery's shelf life of about 10 years, so the backup battery should last as long as the product does.
+
+## What the Power Budget Told Me
+
+**How I used it:** I listed every part that uses real power, put each one on the rail it is powered from (+5 V or +3.3 V), and used the largest current from each datasheet, not the typical one. I added a 25% safety margin to each rail, then checked that each regulator and the wall adapter could still supply that total with current left over. Because the Nano's 3.3 V regulator is fed from my 5 V rail, the whole 3.3 V total was carried up into the 5 V rail so nothing was counted twice or missed.
+
+**What I concluded:**
+
+- **The parts are big enough.** The worst case is about 0.51 A on the 5 V rail. The L7805CV (1.5 A) and the 9 V 2 A adapter both have lots of current left over, so I did not need a bigger regulator or adapter.
+- **Heat was the real problem, not current.** The regulator drops 4 V at 0.51 A, about 2.1 W. That would heat it to about 130 °C with no heatsink, so I added a clip-on TO-220 heatsink to the final design. This is the main design change the power budget caused.
+- **The speaker is the biggest load.** The LM386 can draw up to 258 mA at full volume, which is over half of the 5 V rail. Adding volume control (a Version 2.0 change) would cut both power and regulator heat.
+- **The 3.3 V rail is easy.** At 163 mA with margin, the Nano's 500 mA regulator is only about a third used, so I didn't need a separate 3.3 V regulator.
+- **A switching regulator would be a good Version 2.0 change.** It would remove most of the 2 W of heat (see my [Hardware V2.0](../07-Hardware-V2/Hardware-V2.md) page).
 
 ## Notes
 
